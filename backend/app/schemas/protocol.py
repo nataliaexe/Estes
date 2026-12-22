@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ProtocolCreate(BaseModel):
@@ -32,5 +32,4 @@ class ProtocolResponse(BaseModel):
     risks: str | None
     validation_plan: str | None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)

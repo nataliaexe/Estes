@@ -42,7 +42,7 @@ export default function LaboratoryPage() {
             </div>
           </div>
           <Link
-            href="/atlas"
+            href="/legacy/atlas"
             className="inline-flex items-center gap-2 text-accent-primary hover:text-accent-secondary font-medium"
           >
             Explore the Atlas for current research <ArrowRight size={16} />

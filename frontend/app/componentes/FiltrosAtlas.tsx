@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { cn } from "../lib/utils";
 import { CardCaso } from "./CardCaso";
-import { ChromaGrid } from "./efeitos/ChromaGrid";
+import { ChromaGrid } from "./legacy/efeitos/ChromaGrid";
 
 type Caso = {
   numero: number;

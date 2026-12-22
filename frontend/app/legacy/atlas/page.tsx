@@ -1,4 +1,4 @@
-import { FiltrosAtlas } from "../componentes/FiltrosAtlas";
+import { FiltrosAtlas } from "../../componentes/FiltrosAtlas";
 
 async function getCasos() {
   try {

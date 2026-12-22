@@ -1,6 +1,10 @@
-from fastapi import APIRouter, Depends, HTTPException
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.deps import ensure_case_exists
 from app.core.database import get_session
 from app.models.material import Material
 from app.schemas.material import MaterialCreate, MaterialResponse, MaterialUpdate
@@ -13,6 +17,7 @@ async def create_material(
     material_data: MaterialCreate,
     session: AsyncSession = Depends(get_session),
 ):
+    await ensure_case_exists(session, material_data.case_id)
     material = Material(**material_data.model_dump())
     session.add(material)
     await session.commit()
@@ -22,17 +27,14 @@ async def create_material(
 
 @router.get("/case/{case_id}", response_model=list[MaterialResponse])
 async def list_materials_by_case(
-    case_id: str,
-    limit: int = 50,
-    offset: int = 0,
+    case_id: UUID,
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
     session: AsyncSession = Depends(get_session),
 ):
-    from sqlalchemy import select
-    from uuid import UUID
-
     result = await session.execute(
         select(Material)
-        .where(Material.case_id == UUID(case_id))
+        .where(Material.case_id == case_id)
         .limit(limit)
         .offset(offset)
     )
@@ -41,14 +43,11 @@ async def list_materials_by_case(
 
 @router.get("/{material_id}", response_model=MaterialResponse)
 async def get_material(
-    material_id: str,
+    material_id: UUID,
     session: AsyncSession = Depends(get_session),
 ):
-    from sqlalchemy import select
-    from uuid import UUID
-
     result = await session.execute(
-        select(Material).where(Material.id == UUID(material_id))
+        select(Material).where(Material.id == material_id)
     )
     material = result.scalar_one_or_none()
     if not material:
@@ -58,15 +57,12 @@ async def get_material(
 
 @router.put("/{material_id}", response_model=MaterialResponse)
 async def update_material(
-    material_id: str,
+    material_id: UUID,
     material_data: MaterialUpdate,
     session: AsyncSession = Depends(get_session),
 ):
-    from sqlalchemy import select
-    from uuid import UUID
-
     result = await session.execute(
-        select(Material).where(Material.id == UUID(material_id))
+        select(Material).where(Material.id == material_id)
     )
     material = result.scalar_one_or_none()
     if not material:

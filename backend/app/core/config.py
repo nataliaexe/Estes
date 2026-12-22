@@ -50,9 +50,11 @@ class Settings(BaseSettings):
     @field_validator("secret_key")
     @classmethod
     def secret_key_nao_vazio(cls, v: str) -> str:
-        if not v or v == "troque":
+        if not v or v.lower().startswith("troque") or len(v) < 32:
             raise ValueError(
-                "SECRET_KEY invalido. Defina uma chave forte em producao."
+                "SECRET_KEY invalida: use um valor aleatorio com pelo menos "
+                "32 caracteres (ex.: python -c \"import secrets; "
+                "print(secrets.token_urlsafe(48))\")."
             )
         return v
 

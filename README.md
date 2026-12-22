@@ -14,7 +14,7 @@ O repositório contém:
 - **Extração de evidências:** fluxo que usa abstracts disponíveis e pede trechos literais, limitações e classificação à IA. Um validador estrito rejeita trechos sem correspondência literal, números ausentes do trecho e confiança fora da faixa; a validação não comprova que a afirmação decorre semanticamente da fonte, então a revisão humana continua obrigatória.
 - **Modo Simulação:** cenários locais e determinísticos com conteúdo explicitamente sintético. Não consulta APIs e não deve ser interpretado como medição ambiental nem como referência científica.
 - **Infraestrutura local:** PostgreSQL com pgvector e Redis via Docker Compose; migrações Alembic.
-- **Testes automatizados:** testes assíncronos da API, dos parsers científicos, da extração de evidências e do comportamento dos probes.
+- **Testes automatizados:** testes assíncronos da API, da validação de entradas e da autenticação, dos parsers científicos, da extração de evidências e do comportamento dos probes. A CI também cria o banco do zero pelas migrações e confere se ele corresponde aos modelos.
 
 ### Limites que devem aparecer em uma demonstração
 
@@ -42,7 +42,13 @@ frontend/
 
 ### 1. Configurar variáveis
 
-Copie `backend/.env.example` para `backend/.env`. Crie `frontend/.env.local` com `NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1`. Configure uma `SECRET_KEY` forte e as chaves dos provedores que pretende usar. Não compartilhe arquivos `.env`.
+Copie `backend/.env.example` para `backend/.env`. Crie `frontend/.env.local` com `NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1`. Configure as chaves dos provedores que pretende usar. Não compartilhe arquivos `.env`.
+
+A API não inicia com a `SECRET_KEY` de exemplo nem com chaves de menos de 32 caracteres. Gere uma chave aleatória e coloque-a em `backend/.env`:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
 
 ### 2. Iniciar dependências e API
 
@@ -76,7 +82,12 @@ O frontend usa `NEXT_PUBLIC_API_URL` para localizar a API. Defina essa variável
 # Backend
 cd backend
 pytest -q
-ruff check app
+ruff check app tests
+
+# Migrações (com o Docker Compose ativo): o banco criado do zero
+# precisa corresponder aos modelos
+alembic upgrade head
+alembic check
 
 # Frontend
 cd frontend

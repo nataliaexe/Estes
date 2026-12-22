@@ -1,4 +1,4 @@
-import { ScrollReveal } from "../componentes/efeitos/ScrollReveal";
+import { ScrollReveal } from "../../componentes/legacy/efeitos/ScrollReveal";
 import Link from "next/link";
 import { ArrowRight, Calendar, MapPin } from "lucide-react";
 
@@ -75,7 +75,7 @@ export default function NoticiasPage() {
         <div className="grid md:grid-cols-2 gap-8">
           {noticias.map((noticia, index) => (
             <ScrollReveal key={noticia.id} delay={index * 0.1}>
-              <Link href={`/noticias/${noticia.id}`}>
+              <Link href={`/legacy/noticias/${noticia.id}`}>
                 <article className="group bg-bg-tertiary backdrop-blur-sm rounded-2xl overflow-hidden border border-border hover:border-accent-primary/30 transition-all duration-300">
                   <div className="aspect-video bg-gradient-to-br from-bg-secondary to-accent-primary relative overflow-hidden">
                     <div

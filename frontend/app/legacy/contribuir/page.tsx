@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookOpen, Lightbulb, Eye, Pencil, Plus, X } from "lucide-react";
-import { Button } from "../componentes/ui/button";
-import { useAuth } from "../contextos/AuthContext";
+import { Button } from "../../componentes/ui/button";
+import { useAuth } from "../../contextos/AuthContext";
 import { toast } from "sonner";
 
 const TIPOS = [
@@ -95,7 +95,7 @@ export default function ContribuirPage() {
       toast.success(
         "Contribuição enviada! Aguardando validação de um curador."
       );
-      router.push("/contribuir/lista");
+      router.push("/legacy/contribuir/lista");
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "Erro ao publicar contribuição");
     } finally {

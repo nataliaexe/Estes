@@ -51,6 +51,9 @@ export const dict = {
         status: "Status",
         confidenceLevel: "Nível de confiança",
         limitations: "Limitações",
+        protocols: "Protocolos",
+        noHypotheses: "Nenhuma hipótese ainda",
+        noProtocols: "Nenhum protocolo ainda",
       },
     },
     evidence: {
@@ -203,6 +206,9 @@ export const dict = {
         status: "Status",
         confidenceLevel: "Confidence level",
         limitations: "Limitations",
+        protocols: "Protocols",
+        noHypotheses: "No hypotheses yet",
+        noProtocols: "No protocols yet",
       },
     },
     evidence: {
@@ -355,6 +361,9 @@ export const dict = {
         status: "Estado",
         confidenceLevel: "Nivel de confianza",
         limitations: "Limitaciones",
+        protocols: "Protocolos",
+        noHypotheses: "Aún no hay hipótesis",
+        noProtocols: "Aún no hay protocolos",
       },
     },
     evidence: {

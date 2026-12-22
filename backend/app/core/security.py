@@ -1,19 +1,30 @@
 from datetime import UTC, datetime, timedelta
 
+import bcrypt
 from jose import JWTError, jwt
-from passlib.context import CryptContext
 
 from app.core.config import settings
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# bcrypt so considera os primeiros 72 bytes da senha; o schema de entrada
+# rejeita senhas maiores para nao truncar silenciosamente.
+BCRYPT_MAX_BYTES = 72
 
 
 def hash_senha(senha: str) -> str:
-    return pwd_context.hash(senha)
+    dados = senha.encode("utf-8")
+    if len(dados) > BCRYPT_MAX_BYTES:
+        raise ValueError("Senha excede 72 bytes")
+    return bcrypt.hashpw(dados, bcrypt.gensalt()).decode("ascii")
 
 
 def verificar_senha(senha: str, hash_: str) -> bool:
-    return pwd_context.verify(senha, hash_)
+    dados = senha.encode("utf-8")
+    if len(dados) > BCRYPT_MAX_BYTES:
+        return False
+    try:
+        return bcrypt.checkpw(dados, hash_.encode("ascii"))
+    except ValueError:
+        return False
 
 
 def criar_token(

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { BookOpen, Lightbulb, Eye, Pencil, ThumbsUp, MessageCircle, MapPin, type LucideIcon } from "lucide-react";
-import { Badge } from "../../componentes/ui/badge";
+import { Badge } from "../../../componentes/ui/badge";
 
 const API =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
@@ -98,7 +98,7 @@ export default function ListaContribuicoes() {
               Nenhuma contribuição validada ainda.
             </p>
             <Link
-              href="/contribuir"
+              href="/legacy/contribuir"
               className="inline-flex items-center gap-2 px-6 py-3 bg-elfo-verde-escuro text-elfo-off-white rounded-xl font-semibold hover:bg-elfo-verde-vivo hover:text-elfo-verde-escuro transition-all"
             >
               Seja o primeiro a contribuir

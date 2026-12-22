@@ -42,10 +42,10 @@ export default function EvidencePage() {
             </div>
           </div>
           <Link
-            href="/explorar"
+            href="/investigar/nova"
             className="inline-flex items-center gap-2 text-accent-primary hover:text-accent-secondary font-medium"
           >
-            Try the Scientific Engine instead <ArrowRight size={16} />
+            Start an investigation instead <ArrowRight size={16} />
           </Link>
         </div>
 

@@ -18,6 +18,7 @@ from app.api.routes import (
     search,
 )
 from app.routers import (
+    auth,
     health,
 )
 
@@ -76,6 +77,7 @@ app.include_router(protocols.router, prefix=PREFIX)
 app.include_router(lineage.router, prefix=PREFIX)
 app.include_router(search.router, prefix=PREFIX)
 app.include_router(health.router, prefix=PREFIX)
+app.include_router(auth.router, prefix=PREFIX)
 
 
 @app.get("/")

@@ -252,7 +252,7 @@ export function Investigacao001() {
               Every investigation is a starting point for another.
             </p>
             <Link
-              href="/explorar"
+              href="/legacy/explorar"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-elfo-verde-escuro text-elfo-off-white font-display font-bold hover:bg-elfo-verde-vivo hover:text-elfo-verde-escuro transition-all group"
             >
               Open a new investigation

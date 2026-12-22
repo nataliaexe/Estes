@@ -1,16 +1,10 @@
-from datetime import datetime
-from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, ForeignKey, String, Text
+from sqlalchemy import ForeignKey, String, Text
 from sqlalchemy.dialects.postgresql import JSONB, UUID as PGUUID
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
-from app.core.enums import MaterialAvailability, MaterialCategory
-
-if TYPE_CHECKING:
-    from app.models.case import Case
 
 
 class Material(Base):

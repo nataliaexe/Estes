@@ -42,7 +42,7 @@ export default function DataPage() {
             </div>
           </div>
           <Link
-            href="/atlas"
+            href="/legacy/atlas"
             className="inline-flex items-center gap-2 text-accent-primary hover:text-accent-secondary font-medium"
           >
             Explore the Atlas for current data <ArrowRight size={16} />

@@ -83,7 +83,7 @@ export function RealStories() {
             const Icon = iconMap[story.icon as keyof typeof iconMap];
             return (
               <ScrollReveal key={story.id} delay={index * 0.1}>
-                <Link href="/noticias">
+                <Link href="/legacy/noticias">
                   <motion.div
                     whileHover={{ scale: 1.02, y: -4 }}
                     transition={{ duration: 0.3 }}

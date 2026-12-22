@@ -19,10 +19,10 @@ interface ContextPanelProps {
 }
 
 const EXPLORE_LINKS = [
-  { href: "/atlas", label: "View Atlas", icon: Library },
-  { href: "/explorar", label: "Investigate new material", icon: Radar },
-  { href: "/medir", label: "Measure with camera", icon: Camera },
-  { href: "/contribuir", label: "Contribute a case", icon: Users },
+  { href: "/legacy/atlas", label: "View Atlas", icon: Library },
+  { href: "/legacy/explorar", label: "Investigate new material", icon: Radar },
+  { href: "/legacy/medir", label: "Measure with camera", icon: Camera },
+  { href: "/legacy/contribuir", label: "Contribute a case", icon: Users },
 ];
 
 function Section({

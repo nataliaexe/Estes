@@ -1,4 +1,4 @@
-import { ScrollReveal } from "../../componentes/efeitos/ScrollReveal";
+import { ScrollReveal } from "../../../componentes/legacy/efeitos/ScrollReveal";
 import Link from "next/link";
 import {
   ArrowLeft, ArrowRight, Calendar, MapPin, Leaf, FlaskConical,
@@ -153,7 +153,7 @@ export default async function NoticiaDetalhePage({
       <div className="min-h-screen bg-elfo-verde-escuro text-elfo-off-white flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold mb-4">Notícia não encontrada</h1>
-          <Link href="/noticias" className="text-elfo-verde-vivo hover:underline">
+          <Link href="/legacy/noticias" className="text-elfo-verde-vivo hover:underline">
             Voltar
           </Link>
         </div>
@@ -166,7 +166,7 @@ export default async function NoticiaDetalhePage({
       <div className="max-w-4xl mx-auto px-6 py-12">
         <ScrollReveal>
           <Link
-            href="/noticias"
+            href="/legacy/noticias"
             className="inline-flex items-center gap-2 text-elfo-off-white/70 hover:text-elfo-verde-vivo mb-8 transition-colors"
           >
             <ArrowLeft size={20} />
@@ -266,7 +266,7 @@ export default async function NoticiaDetalhePage({
           <div className="mt-12 pt-8 border-t border-white/10">
             <div className="flex items-center justify-end">
               <Link
-                href="/noticias"
+                href="/legacy/noticias"
                 className="text-elfo-verde-vivo hover:underline text-sm cursor-pointer z-10 relative"
               >
                 Ver todas as notícias →

@@ -1,6 +1,10 @@
-from fastapi import APIRouter, Depends, HTTPException
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.deps import ensure_case_exists
 from app.core.database import get_session
 from app.models.protocol import Protocol
 from app.schemas.protocol import ProtocolCreate, ProtocolResponse, ProtocolUpdate
@@ -13,6 +17,7 @@ async def create_protocol(
     protocol_data: ProtocolCreate,
     session: AsyncSession = Depends(get_session),
 ):
+    await ensure_case_exists(session, protocol_data.case_id)
     protocol = Protocol(**protocol_data.model_dump())
     session.add(protocol)
     await session.commit()
@@ -22,28 +27,27 @@ async def create_protocol(
 
 @router.get("/case/{case_id}", response_model=list[ProtocolResponse])
 async def list_protocols_by_case(
-    case_id: str,
+    case_id: UUID,
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
     session: AsyncSession = Depends(get_session),
 ):
-    from sqlalchemy import select
-    from uuid import UUID
-
     result = await session.execute(
-        select(Protocol).where(Protocol.case_id == UUID(case_id))
+        select(Protocol)
+        .where(Protocol.case_id == case_id)
+        .limit(limit)
+        .offset(offset)
     )
     return result.scalars().all()
 
 
 @router.get("/{protocol_id}", response_model=ProtocolResponse)
 async def get_protocol(
-    protocol_id: str,
+    protocol_id: UUID,
     session: AsyncSession = Depends(get_session),
 ):
-    from sqlalchemy import select
-    from uuid import UUID
-
     result = await session.execute(
-        select(Protocol).where(Protocol.id == UUID(protocol_id))
+        select(Protocol).where(Protocol.id == protocol_id)
     )
     protocol = result.scalar_one_or_none()
     if not protocol:
@@ -53,15 +57,12 @@ async def get_protocol(
 
 @router.put("/{protocol_id}", response_model=ProtocolResponse)
 async def update_protocol(
-    protocol_id: str,
+    protocol_id: UUID,
     protocol_data: ProtocolUpdate,
     session: AsyncSession = Depends(get_session),
 ):
-    from sqlalchemy import select
-    from uuid import UUID
-
     result = await session.execute(
-        select(Protocol).where(Protocol.id == UUID(protocol_id))
+        select(Protocol).where(Protocol.id == protocol_id)
     )
     protocol = result.scalar_one_or_none()
     if not protocol:

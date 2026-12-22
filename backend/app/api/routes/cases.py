@@ -1,4 +1,7 @@
-from fastapi import APIRouter, Depends, HTTPException
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_session
@@ -24,12 +27,10 @@ async def create_case(
 async def list_cases(
     status: str | None = None,
     problem_type: str | None = None,
-    limit: int = 50,
-    offset: int = 0,
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
     session: AsyncSession = Depends(get_session),
 ):
-    from sqlalchemy import select
-
     stmt = select(Case).limit(limit).offset(offset)
     if status:
         stmt = stmt.where(Case.status == status)
@@ -42,14 +43,11 @@ async def list_cases(
 
 @router.get("/{case_id}", response_model=CaseResponse)
 async def get_case(
-    case_id: str,
+    case_id: UUID,
     session: AsyncSession = Depends(get_session),
 ):
-    from sqlalchemy import select
-    from uuid import UUID
-
     result = await session.execute(
-        select(Case).where(Case.id == UUID(case_id))
+        select(Case).where(Case.id == case_id)
     )
     case = result.scalar_one_or_none()
     if not case:
@@ -59,15 +57,12 @@ async def get_case(
 
 @router.put("/{case_id}", response_model=CaseResponse)
 async def update_case(
-    case_id: str,
+    case_id: UUID,
     case_data: CaseUpdate,
     session: AsyncSession = Depends(get_session),
 ):
-    from sqlalchemy import select
-    from uuid import UUID
-
     result = await session.execute(
-        select(Case).where(Case.id == UUID(case_id))
+        select(Case).where(Case.id == case_id)
     )
     case = result.scalar_one_or_none()
     if not case:

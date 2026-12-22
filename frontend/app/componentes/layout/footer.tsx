@@ -27,8 +27,8 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/atlas" className="text-text-secondary hover:text-accent-primary">
-                  Environmental Atlas
+                <Link href="/casos" className="text-text-secondary hover:text-accent-primary">
+                  Investigations
                 </Link>
               </li>
               <li>
@@ -37,13 +37,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/laboratory" className="text-text-secondary hover:text-accent-primary">
-                  Research Laboratory
+                <Link href="/simulacao" className="text-text-secondary hover:text-accent-primary">
+                  Simulation Mode
                 </Link>
               </li>
               <li>
-                <Link href="/solutions" className="text-text-secondary hover:text-accent-primary">
-                  Solution Explorer
+                <Link href="/quantum-cell" className="text-text-secondary hover:text-accent-primary">
+                  Quantum Cell (research)
                 </Link>
               </li>
             </ul>
@@ -55,8 +55,8 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/contribuir" className="text-text-secondary hover:text-accent-primary">
-                  Contribute
+                <Link href="/investigar/nova" className="text-text-secondary hover:text-accent-primary">
+                  Start an investigation
                 </Link>
               </li>
               <li>

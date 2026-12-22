@@ -1,4 +1,4 @@
-import { ChatInterface } from "../componentes/chat/ChatInterface";
+import { ChatInterface } from "../../componentes/chat/ChatInterface";
 
 export const metadata = {
   title: "AI Assistant - ESTES",

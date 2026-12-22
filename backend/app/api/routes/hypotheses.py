@@ -1,6 +1,10 @@
-from fastapi import APIRouter, Depends, HTTPException
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.deps import ensure_case_exists
 from app.core.database import get_session
 from app.models.hypothesis import Hypothesis
 from app.schemas.hypothesis import HypothesisCreate, HypothesisResponse, HypothesisUpdate
@@ -13,6 +17,7 @@ async def create_hypothesis(
     hypothesis_data: HypothesisCreate,
     session: AsyncSession = Depends(get_session),
 ):
+    await ensure_case_exists(session, hypothesis_data.case_id)
     hypothesis = Hypothesis(**hypothesis_data.model_dump())
     session.add(hypothesis)
     await session.commit()
@@ -22,17 +27,14 @@ async def create_hypothesis(
 
 @router.get("/case/{case_id}", response_model=list[HypothesisResponse])
 async def list_hypotheses_by_case(
-    case_id: str,
-    limit: int = 50,
-    offset: int = 0,
+    case_id: UUID,
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
     session: AsyncSession = Depends(get_session),
 ):
-    from sqlalchemy import select
-    from uuid import UUID
-
     result = await session.execute(
         select(Hypothesis)
-        .where(Hypothesis.case_id == UUID(case_id))
+        .where(Hypothesis.case_id == case_id)
         .limit(limit)
         .offset(offset)
     )
@@ -41,14 +43,11 @@ async def list_hypotheses_by_case(
 
 @router.get("/{hypothesis_id}", response_model=HypothesisResponse)
 async def get_hypothesis(
-    hypothesis_id: str,
+    hypothesis_id: UUID,
     session: AsyncSession = Depends(get_session),
 ):
-    from sqlalchemy import select
-    from uuid import UUID
-
     result = await session.execute(
-        select(Hypothesis).where(Hypothesis.id == UUID(hypothesis_id))
+        select(Hypothesis).where(Hypothesis.id == hypothesis_id)
     )
     hypothesis = result.scalar_one_or_none()
     if not hypothesis:
@@ -58,15 +57,12 @@ async def get_hypothesis(
 
 @router.put("/{hypothesis_id}", response_model=HypothesisResponse)
 async def update_hypothesis(
-    hypothesis_id: str,
+    hypothesis_id: UUID,
     hypothesis_data: HypothesisUpdate,
     session: AsyncSession = Depends(get_session),
 ):
-    from sqlalchemy import select
-    from uuid import UUID
-
     result = await session.execute(
-        select(Hypothesis).where(Hypothesis.id == UUID(hypothesis_id))
+        select(Hypothesis).where(Hypothesis.id == hypothesis_id)
     )
     hypothesis = result.scalar_one_or_none()
     if not hypothesis:

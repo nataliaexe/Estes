@@ -20,7 +20,7 @@ export function HeroEstatico() {
     e.preventDefault();
     if (!material.trim() || !problema.trim()) return;
     router.push(
-      `/explorar?material=${encodeURIComponent(material)}&problema=${encodeURIComponent(problema)}`
+      `/legacy/explorar?material=${encodeURIComponent(material)}&problema=${encodeURIComponent(problema)}`
     );
   }
 

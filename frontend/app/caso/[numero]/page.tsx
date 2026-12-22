@@ -134,7 +134,7 @@ export default async function CasoPage({
       <div className="max-w-5xl mx-auto px-6 py-12">
         {/* Voltar */}
         <Link
-          href="/atlas"
+          href="/legacy/atlas"
           className="inline-flex items-center gap-2 text-sm text-text-primary hover:text-accent-primary mb-8 transition-colors"
         >
           <ArrowLeft size={16} />
@@ -397,7 +397,7 @@ export default async function CasoPage({
             Do you know this problem in your region?
           </p>
           <Link
-            href="/contribuir"
+            href="/legacy/contribuir"
             className="inline-flex items-center gap-2 px-6 py-3 bg-accent-primary text-bg-primary rounded-xl font-semibold hover:bg-accent-secondary transition-all"
           >
             Contribute Knowledge

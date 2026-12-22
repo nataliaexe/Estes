@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.core.enums import HypothesisStatus
 
@@ -11,9 +11,11 @@ class HypothesisCreate(BaseModel):
     description: str = Field(..., min_length=1)
     supporting_evidence_ids: list[UUID] = Field(default_factory=list)
     relevant_material_ids: list[UUID] = Field(default_factory=list)
-    status: str = Field(default=HypothesisStatus.HYPOTHESIS.value, max_length=50)
+    status: HypothesisStatus = HypothesisStatus.HYPOTHESIS
     confidence: float | None = Field(None, ge=0, le=1)
     limitations: str | None = None
+
+    model_config = ConfigDict(use_enum_values=True, validate_default=True)
 
 
 class HypothesisUpdate(BaseModel):
@@ -21,9 +23,11 @@ class HypothesisUpdate(BaseModel):
     description: str | None = Field(None, min_length=1)
     supporting_evidence_ids: list[UUID] | None = None
     relevant_material_ids: list[UUID] | None = None
-    status: str | None = Field(None, max_length=50)
+    status: HypothesisStatus | None = None
     confidence: float | None = Field(None, ge=0, le=1)
     limitations: str | None = None
+
+    model_config = ConfigDict(use_enum_values=True, validate_default=True)
 
 
 class HypothesisResponse(BaseModel):
@@ -37,5 +41,4 @@ class HypothesisResponse(BaseModel):
     confidence: float | None
     limitations: str | None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)

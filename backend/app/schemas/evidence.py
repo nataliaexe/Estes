@@ -1,9 +1,7 @@
-from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
-from app.core.enums import EvidenceLevel, EvidenceSourceType
 
 
 class EvidenceCreate(BaseModel):
@@ -50,5 +48,4 @@ class EvidenceResponse(BaseModel):
     notes: str | None
     limitations: str | None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)

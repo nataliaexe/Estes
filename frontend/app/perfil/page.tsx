@@ -116,8 +116,8 @@ function SalvosConteudo() {
         <p className="text-elfo-cinza mb-4">
           Você ainda não salvou nenhum post.
         </p>
-        <Link href="/atlas">
-          <Button variant="primary">Explorar o Atlas</Button>
+        <Link href="/casos">
+          <Button variant="primary">Ver investigações</Button>
         </Link>
       </div>
     </div>

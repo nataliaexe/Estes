@@ -55,7 +55,7 @@ export function ScientificEngine() {
               </div>
 
               <Link
-                href="/explorar"
+                href="/legacy/explorar"
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-ia-roxo-neon text-white font-display font-bold text-lg hover:bg-ia-cyan hover:text-ia-roxo-escuro transition-all group"
               >
                 Try the engine

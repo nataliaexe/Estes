@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 
 class UsuarioCreate(BaseModel):
@@ -12,6 +12,13 @@ class UsuarioCreate(BaseModel):
     telefone: str | None = None
     uf: str | None = Field(None, max_length=2)
     municipio: str | None = Field(None, max_length=120)
+
+    @field_validator("senha")
+    @classmethod
+    def senha_cabe_no_bcrypt(cls, v: str) -> str:
+        if len(v.encode("utf-8")) > 72:
+            raise ValueError("A senha deve ter no maximo 72 bytes")
+        return v
 
 
 class UsuarioLogin(BaseModel):

@@ -141,7 +141,7 @@ export default function InvestigacaoDetalhe() {
             </h2>
             {hypotheses.length === 0 ? (
               <p className="text-slate-500 dark:text-slate-400">
-                Nenhuma hipótese ainda
+                {t.investigation.dashboard.noHypotheses}
               </p>
             ) : (
               <ul className="space-y-2">
@@ -164,11 +164,11 @@ export default function InvestigacaoDetalhe() {
 
           <div className="bg-white dark:bg-slate-800 p-6 rounded-lg">
             <h2 className="text-lg font-semibold mb-4 text-slate-900 dark:text-slate-100">
-              Protocolos
+              {t.investigation.dashboard.protocols}
             </h2>
             {protocols.length === 0 ? (
               <p className="text-slate-500 dark:text-slate-400">
-                Nenhum protocolo ainda
+                {t.investigation.dashboard.noProtocols}
               </p>
             ) : (
               <ul className="space-y-2">

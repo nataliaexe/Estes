@@ -62,7 +62,7 @@ export function RightsShield() {
         <ScrollReveal delay={0.4}>
           <div className="text-center mt-12">
             <Link
-              href="/contribuir"
+              href="/legacy/contribuir"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-dir-rubi text-white font-display font-bold text-lg hover:bg-dir-preto transition-all group"
             >
               Report contamination
