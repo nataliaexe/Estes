@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@import "leaflet/dist/leaflet.css";
-
 @theme {
   /* Scientific Research Identity - Design Tokens */
   --color-bg-primary: #111713;
@@ -81,13 +79,6 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-.leaflet-container {
-  height: 100%;
-  width: 100%;
-  border-radius: 1rem;
-  font-family: var(--font-sans);
 }
 
 ::-webkit-scrollbar {

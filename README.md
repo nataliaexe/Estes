@@ -1,6 +1,6 @@
 # Estes
 
-Plataforma aberta de investigação ambiental. O projeto reúne uma interface web e uma API para explorar casos ambientais, consultar fontes científicas, registrar contribuições e experimentar fluxos de análise assistidos por IA.
+Plataforma aberta de investigação ambiental. O projeto reúne uma interface web e uma API para registrar investigações ambientais, consultar fontes científicas e organizar evidências, materiais, hipóteses e protocolos de forma rastreável.
 
 > O Estes é um protótipo em desenvolvimento. Não substitui análise laboratorial, avaliação profissional ou políticas públicas. Hipóteses e resultados precisam de validação independente.
 
@@ -8,8 +8,8 @@ Plataforma aberta de investigação ambiental. O projeto reúne uma interface we
 
 O repositório contém:
 
-- **Frontend:** Next.js 16 e React 19, com páginas para atlas de casos, exploração, evidências, notícias, chat, contribuição e medição.
-- **API:** FastAPI com rotas para casos, ciência, clima, queimadas, notícias, documentos, contribuições e IA.
+- **Frontend:** Next.js 16 e React 19, com páginas para abrir e acompanhar investigações (casos, evidências, materiais, hipóteses e protocolos), Modo Simulação, Quantum Cell, sobre, entrada e perfil.
+- **API:** FastAPI com rotas para casos, evidências, materiais, hipóteses, protocolos, linhagem de dados, busca científica, autenticação e verificação de saúde. O diretório `backend/app/routers/` ainda contém routers de um protótipo anterior (clima, queimadas, notícias, IA etc.) que não estão montados na aplicação.
 - **Busca científica:** integrações implementadas para Semantic Scholar, Crossref e OpenAlex, com persistência/cache em PostgreSQL e busca opcional na web via Tavily.
 - **Extração de evidências:** fluxo que usa abstracts disponíveis e pede trechos literais, limitações e classificação à IA. Um validador estrito rejeita trechos sem correspondência literal, números ausentes do trecho e confiança fora da faixa; a validação não comprova que a afirmação decorre semanticamente da fonte, então a revisão humana continua obrigatória.
 - **Modo Simulação:** cenários locais e determinísticos com conteúdo explicitamente sintético. Não consulta APIs e não deve ser interpretado como medição ambiental nem como referência científica.
